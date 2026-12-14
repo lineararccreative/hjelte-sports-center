@@ -1165,3 +1165,19 @@ a, button, summary, [role="button"], label, select, input, textarea { -webkit-ta
   .map-compass .cpt circle { r: 26px; }
   .map-compass .cpt text { font-size: 26px; }
 }
+
+/* Test-site note (Abhi, 14 Dec 2026): a thin fixed strip along the bottom.
+   The page and the back-to-top button sit above it so nothing is covered. */
+.test-note { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; margin: 0;
+  padding: 4px 12px calc(4px + env(safe-area-inset-bottom)); text-align: center;
+  font: 500 10.5px/1.3 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  color: rgba(255,255,255,.82); background: rgba(28,31,34,.78);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; }
+body { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+.to-top { bottom: calc(38px + env(safe-area-inset-bottom)); }
+@media print { .test-note { position: static; background: none; color: inherit; } }
+@media (max-width: 479.98px) {
+  .test-note { font-size: 9px; letter-spacing: .02em; padding-left: 8px; padding-right: 8px; }
+  body { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+  .to-top { bottom: calc(46px + env(safe-area-inset-bottom)); }
+}

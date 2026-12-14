@@ -930,11 +930,12 @@
 
   /* ---------------- contribute ---------------- */
   function renderContribute() {
-    const topicFor = { volunteer: "Volunteering", equipment: "Equipment donation", collaborate: "Partnership proposal" };
+    const topicFor = { volunteer: "Volunteering", sponsor: "Sponsorship", equipment: "Equipment donation", collaborate: "Partnership proposal" };
     // A sponsor pays through the same one-time box as everyone else, so that
     // card opens the payment step with the sponsorship box already ticked.
-    $("#contributeGrid").innerHTML = D.contribute.map((c) => {
-      const pay = c.id === "sponsor";
+    const open = D.config.paymentsOpen !== false;
+    $("#contributeGrid").innerHTML = D.contribute.filter((c) => open || c.id !== "fund").map((c) => {
+      const pay = open && c.id === "sponsor";
       return `<article class="contribute-card">
       <span class="ic">${icon(c.icon)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>
       <a href="${pay ? "#contributeStep" : (c.href || "#connect")}" class="btn ${c.href ? "btn-outline" : "btn-dark"} btn-sm" ${pay ? `data-pay-sponsor="1"` : topicFor[c.id] ? `data-topic="${topicFor[c.id]}"` : ""}>${esc(c.cta)}</a></article>`;
@@ -1372,6 +1373,14 @@
     // clicking the backdrop (the dialog element itself, outside the figure) closes
     lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
     lb.addEventListener("close", () => lbImg.removeAttribute("src"));
+  }
+
+  /* ---------------- payments switch ---------------- */
+  // With config.paymentsOpen false the payment step is hidden (not removed),
+  // and the contact form drops its "Fund a project" topic.
+  if (D.config.paymentsOpen === false) {
+    const step = $("#contributeStep"); if (step) step.hidden = true;
+    const opt = $('#contactTopic option[value="Fund a project"]'); if (opt) opt.remove();
   }
 
   /* ---------------- init ---------------- */
