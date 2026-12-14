@@ -32,7 +32,7 @@ Sticky nav · hero with aerial and stats · about · nine sport cards · Today/T
 
 ## Admin center
 
-`admin.html`. Sign in with an emailed 6-digit code — no passwords. One **master admin** (teamla@losangelescricket.org) manages everything; **community admins** manage only the groups assigned to them: their group profile, their schedule blocks and events, their updates and their work-log entries. The backend source and setup guide live in a separate private repository. Without a backend connected, the page says the backend isn't connected and the public site runs on the sample data in `js/data.js`.
+`admin.html`. Sign in with an emailed 6-digit code — no passwords. One **master admin** manages everything; **community admins** manage only the groups assigned to them: their group profile, their schedule blocks and events, their updates and their work-log entries. The backend source and setup guide live in a separate private repository. Without a backend connected, the page says the backend isn't connected and the public site runs on the sample data in `js/data.js`.
 
 ## Spanish
 

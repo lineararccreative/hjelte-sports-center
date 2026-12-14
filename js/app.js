@@ -483,11 +483,12 @@
   }
   function groupCard(g) {
     const s = sport(g.sport);
-    const mail = safeMail(g.email);
-    const contactHref = mail ? `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent("Hello from the Hjelte community hub")}` : mailto(`Contact request: ${g.name}`, `I'd like to get in touch with ${g.name} (listed on the Hjelte Sports Center hub).\n\nMy message:\n`);
-    // A group in config.hiddenGroupIds / hiddenGroupNames keeps its card and
-    // Contact button but shows no Website or social link (Abhi, 14 Dec 2026).
+    // A group in config.hiddenGroupIds / hiddenGroupNames keeps its card, but its
+    // Contact button writes to the hub inbox and it shows no Website or social
+    // link (Abhi, 14 Dec 2026).
     const c = D.config || {}, quiet = (c.hiddenGroupIds || []).includes(g.id) || (c.hiddenGroupNames || []).some((n) => n.toLowerCase() === String(g.name || "").toLowerCase());
+    const mail = quiet ? "" : safeMail(g.email);
+    const contactHref = mail ? `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent("Hello from the Hjelte community hub")}` : mailto(`Contact request: ${g.name}`, `I'd like to get in touch with ${g.name} (listed on the Hjelte Sports Center hub).\n\nMy message:\n`);
     const site = quiet ? "" : safeUrl(g.website), social = quiet ? "" : safeUrl(g.social);
     return `<article class="group-card" style="${sportStyle(g.sport)}" data-id="${esc(g.id)}">
       ${g.example ? '<span class="tag tag-example sample-tag" title="Placeholder listing to be replaced with a real group">Sample</span>' : ""}

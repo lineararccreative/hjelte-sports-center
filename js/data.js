@@ -26,7 +26,8 @@ window.HJELTE = {
     // Groups whose work-log entries and updates are not shown on the page
     // (Abhi, 14 Dec 2026: no Los Angeles Cricket items). Matched by group id
     // or by the organization / author name. Their directory card also drops
-    // its Website and social links. Empty the lists to show them all again.
+    // its Website and social links, and its Contact button writes to
+    // contactEmail below. Empty the lists to show them all again.
     hiddenGroupIds: ["lac"],
     hiddenGroupNames: ["Los Angeles Cricket"],
     // Shown under the schedule as "Last Updated". Leave "" to fall back
@@ -177,7 +178,7 @@ window.HJELTE = {
       programType: "Youth recreational cricket & Minor League Cricket", ages: "Mixed", level: "Youth recreational to Minor League",
       days: [0, 6, 3], times: "Sat–Sun 9:00 AM – 1:00 PM · Wed 5:00 – 7:30 PM",
       website: "https://losangelescricket.org", social: "https://instagram.com/LosAngelesCricket",
-      socialHandle: "@LosAngelesCricket", email: "teamla@losangelescricket.org",
+      socialHandle: "@LosAngelesCricket", email: "",
       description: "Nonprofit uniting Los Angeles across cultures and neighborhoods through cricket. Developed the natural-turf pitch at Hjelte and runs youth recreational coaching and community sessions ahead of the LA28 Games. Los Angeles Cricket also organizes Minor League Cricket at Hjelte for LA Lashings, and the Lashings squad runs free community clinics to introduce the game to new players of any age."
     },
     {
