@@ -201,6 +201,7 @@ h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 600; }
 @media (min-width: 900px) { .about { padding-top: 168px; } }
 
 /* ---------- About ---------- */
+.about-copy { max-width: 820px; }
 .callout-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 28px 0 32px; }
 @media (min-width: 560px) { .callout-grid { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 900px) { .callout-grid { grid-template-columns: repeat(2, 1fr); } }
