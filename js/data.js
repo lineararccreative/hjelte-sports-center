@@ -23,6 +23,12 @@ window.HJELTE = {
     // "Fund a Project" card, and "Become a Sponsor" goes to the contact form.
     // Set to true to bring them all back; the payment code is kept.
     paymentsOpen: false,
+    // Groups whose work-log entries and updates are not shown on the page
+    // (Abhi, 14 Dec 2026: no Los Angeles Cricket items). Matched by group id
+    // or by the organization / author name. Their directory card also drops
+    // its Website and social links. Empty the lists to show them all again.
+    hiddenGroupIds: ["lac"],
+    hiddenGroupNames: ["Los Angeles Cricket"],
     // Shown under the schedule as "Last Updated". Leave "" to fall back
     // to the file's last-modified date.
     lastUpdated: "2026-09-18",
