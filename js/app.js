@@ -866,9 +866,15 @@
   });
 
   /* ---------------- updates & subscribe ---------------- */
+  // Entries from groups listed in config.hiddenGroupIds / hiddenGroupNames stay out of the page.
+  function shownItem(x) {
+    const c = D.config || {}, ids = c.hiddenGroupIds || [], names = (c.hiddenGroupNames || []).map((n) => n.toLowerCase());
+    if (x.groupId && ids.includes(x.groupId)) return false;
+    return ![x.organization, x.author].some((n) => n && names.includes(String(n).toLowerCase()));
+  }
   let updFilter = "all";
   function renderUpdates() {
-    const ups = [...(D.updates || [])].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    const ups = (D.updates || []).filter(shownItem).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     const sportsIn = [...new Set(ups.map((u) => u.sport).filter((x) => x && x !== "all"))];
     $("#updateFilters").innerHTML = `<button class="chip${updFilter === "all" ? " is-active" : ""}" data-value="all">All</button>` + sportsIn.map((id) => `<button class="chip${updFilter === id ? " is-active" : ""}" data-value="${esc(id)}"><i class="dot" style="background:${sport(id).color}"></i>${esc(sport(id).name)}</button>`).join("");
     $$("#updateFilters .chip").forEach((c) => { c.setAttribute("aria-pressed", String(c.dataset.value === updFilter)); c.addEventListener("click", () => { updFilter = c.dataset.value; renderUpdates(); }); });
@@ -911,7 +917,7 @@
 
   /* ---------------- stewardship ---------------- */
   function renderStewardship() {
-    const all = D.worklog || [];
+    const all = (D.worklog || []).filter(shownItem);
     // Headline totals count verified, non-sample entries only — published numbers
     // on a civic page should never include placeholder rows.
     const w = all.filter((x) => x.verified && !isSample(x));
