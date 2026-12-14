@@ -1013,7 +1013,7 @@ a, button, summary, [role="button"], label, select, input, textarea { -webkit-ta
 
 /* ---------- Who keeps Hjelte going: the two standing responsibilities ---------- */
 .care-split { display: grid; gap: 14px; margin: 0 0 26px; }
-@media (min-width: 720px) { .care-split { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) { .care-split { grid-template-columns: 1fr 1fr; } .care-split.care-single { grid-template-columns: 1fr; } }
 .care-card { background: var(--off); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
 .care-who { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; line-height: 1.5; margin: 0 0 10px; }
 .care-who b { display: block; font-family: var(--display); font-size: 1.25rem; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 700; }
