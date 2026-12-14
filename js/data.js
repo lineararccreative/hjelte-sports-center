@@ -25,7 +25,8 @@ window.HJELTE = {
     paymentsOpen: false,
     // Groups whose work-log entries and updates are not shown on the page
     // (Abhi, 14 Dec 2026: no Los Angeles Cricket items). Matched by group id
-    // or by the organization / author name. Empty the lists to show them again.
+    // or by the organization / author name. Their directory card also drops
+    // its Website and social links. Empty the lists to show them all again.
     hiddenGroupIds: ["lac"],
     hiddenGroupNames: ["Los Angeles Cricket"],
     // Shown under the schedule as "Last Updated". Leave "" to fall back
