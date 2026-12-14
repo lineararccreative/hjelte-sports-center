@@ -198,7 +198,7 @@
         (isMaster() ? `<div class="mail-switch ${data.emailsPaused ? "is-paused" : "is-on"}">
           <div><strong>Outgoing email: ${data.emailsPaused ? "paused" : "on"}</strong>
           <span>${data.emailsPaused
-            ? "Only admin sign-in codes are being sent. Welcome emails, new-group alerts, subscriber confirmations and the daily digest are all held back."
+            ? "Only admin sign-in codes and new-group alerts to the Hjelte inbox are being sent. Welcome emails, admin invitations, subscriber confirmations and the daily digest are all held back."
             : "Everything is sending: welcome emails, new-group alerts, subscriber confirmations and the daily digest."}</span></div>
           <button class="btn ${data.emailsPaused ? "btn-primary" : "btn-outline"} btn-sm" data-act="toggleEmails">${data.emailsPaused ? "Turn email on" : "Pause email"}</button>
         </div>` : "");
