@@ -816,6 +816,7 @@
   /* ---------------- projects ---------------- */
   let projStatus = "", projArea = "";
   function renderAreas() {
+    if (!$("#areaStrip")) return; // projects section taken off the page (14 Dec 2026)
     const areas = D.config.projectAreas.map((a) => {
       const ps = D.projects.filter((p) => p.area === a), active = ps.filter((p) => p.status !== "COMPLETED");
       const next = active.map((p) => p.targetDate).filter(Boolean).sort()[0];
@@ -833,6 +834,7 @@
     $$("#areaStrip .area-tile").forEach((b) => b.classList.toggle("is-active", b.dataset.area === projArea));
   }
   function renderProjects() {
+    if (!$("#projectGrid")) return;
     const list = D.projects.filter((p) => (!projStatus || p.status === projStatus) && (!projArea || p.area === projArea));
     $("#projectGrid").innerHTML = list.map((p) => {
       // A project the payment step can take money for gets a button that opens
@@ -857,7 +859,7 @@
       </article>`;
     }).join("") || `<p class="empty-note" style="grid-column:1/-1">No projects with this status yet.</p>`;
   }
-  $("#projectFilters").addEventListener("click", (e) => {
+  if ($("#projectFilters")) $("#projectFilters").addEventListener("click", (e) => {
     const chip = e.target.closest(".chip"); if (!chip) return;
     $$("#projectFilters .chip").forEach((c) => c.classList.toggle("is-active", c === chip));
     projStatus = chip.dataset.value; renderProjects();
