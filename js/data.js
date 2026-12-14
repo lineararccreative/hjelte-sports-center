@@ -18,6 +18,11 @@ window.HJELTE = {
   config: {
     siteName: "Hjelte Sports Center",
     tagline: "Community Sports Hub",
+    // Money switch (Abhi, 14 Dec 2026: not collecting any funds for now).
+    // false hides the "Chip in when you're ready" payment step and the
+    // "Fund a Project" card, and "Become a Sponsor" goes to the contact form.
+    // Set to true to bring them all back; the payment code is kept.
+    paymentsOpen: false,
     // Shown under the schedule as "Last Updated". Leave "" to fall back
     // to the file's last-modified date.
     lastUpdated: "2026-09-18",
