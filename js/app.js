@@ -666,6 +666,7 @@
   const mapNarrow = () => window.matchMedia(MAP_NARROW_MQ).matches;
   function renderMap() {
     const shapes = $("#mapShapes"), pins = $("#mapPins");
+    if (!shapes || !pins) return; // facility map taken off the page (14 Dec 2026)
     const narrow = mapNarrow();
     shapes.innerHTML = pins.innerHTML = "";
     D.mapLocations.forEach((loc) => {
@@ -788,8 +789,9 @@
 
   /* ---------------- featured ---------------- */
   function renderFeatured() {
-    const f = D.featured;
-    $("#featuredCard").innerHTML = `
+    const f = D.featured, card = $("#featuredCard");
+    if (!card) return; // featured section taken off the page (14 Dec 2026)
+    card.innerHTML = `
       ${f.hero ? `<figure class="featured-hero"><button type="button" class="zoom-btn" data-zoom="${esc(f.hero.file)}" data-zoom-cap="${esc(f.hero.caption)}" aria-label="${esc(f.hero.caption)} — open larger"><img src="${esc(f.hero.file)}" alt="${esc(f.hero.alt)}" loading="lazy" decoding="async"><span class="zoom-hint">${icon("expand")}</span></button><figcaption>${esc(f.hero.caption)}</figcaption></figure>` : ""}
       <div class="featured-body">
         <div>
@@ -848,7 +850,7 @@
           <div><b>Volunteer:</b> ${esc(p.volunteer)}</div>
         </div>
         ${p.status === "COMPLETED" ? "" : `<p class="fund-line"><b>Funding needed:</b> TBD</p>`}
-        ${p.status === "COMPLETED" ? `<a href="#featured" class="btn btn-outline btn-sm">See the story</a>` : `<div class="project-actions">
+        ${p.status === "COMPLETED" ? "" : `<div class="project-actions">
           ${payable ? `<a href="#contributeStep" class="btn btn-primary btn-sm" data-pay-project="${esc(p.id)}">Fund This Project</a>` : ""}
           <a href="#connect" class="btn ${payable ? "btn-outline" : "btn-primary"} btn-sm" data-topic="Fund a project" data-msg="${esc(`I'd like to support the project: ${p.title}.\n\nHow I can help (funds, materials, volunteer time, introductions):\n`)}">${payable ? "Offer Time or Materials" : "Support This Project"}</a>
         </div>`}
