@@ -504,7 +504,7 @@ window.HJELTE = {
       cta: "Contribute Equipment", subject: "Equipment donation for Hjelte" },
     { id: "fund", title: "Fund a Project", icon: "target",
       text: "Support a specific improvement.",
-      cta: "View Projects", href: "#projects" },
+      cta: "Fund This Project", href: "#contributeStep" },
     { id: "collaborate", title: "Collaborate", icon: "link",
       text: "Schools, nonprofits, leagues, businesses and community organizations can propose partnerships.",
       cta: "Start a Conversation", subject: "Partnership proposal — Hjelte" }
